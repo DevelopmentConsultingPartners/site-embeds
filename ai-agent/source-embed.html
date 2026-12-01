@@ -115,14 +115,15 @@
     sfEnabled: true,                         // true = send to Salesforce; false = open an email instead
     sfOrgId: '00D4x0000017re9',              // DCP Salesforce org ID (do not change)
     sfLeadSource: 'Website',                 // Lead Source value stored on the Lead (campaign carries the AI agent detail)
-    sfCampaignId: '',                        // Salesforce Campaign ID for website sign-ups (Joseph fills in). '' = no campaign.
-    sfMessageField: '',                      // Lead custom field ID (00N...) that holds the agent message for the email template. '' = description only.
-    sfPathField: '',                         // Lead custom field ID for the path (Business owner, Teacher...). '' = description only.
-    sfFacebookField: '',                     // Lead custom field ID for a Facebook page URL. Websites go to the standard Website field automatically.
-    sfJobCategoryField: '',                  // Lead custom field ID for the first job's category (Sales, Billing...). Drives the email tips. '' = description only.
-    sfReasonField: '',                       // Lead custom field ID for "Why they signed up" (sign-up reason). '' = description only.
-    sfPlatformField: '',                     // Lead custom field ID for the platform (Muse, ChatGPT, Claude...). '' = description only.
-    sfReferralField: '',                     // Lead custom field ID that stores the person's own Muse invite code. '' = description only.
+    sfCampaignId: '701UV00000wkVU3YAM',      // Salesforce Campaign ID for website sign-ups (Joseph fills in). '' = no campaign.
+    sfMessageField: '00NUV00001Y2fpc',       // Lead custom field ID (00N...) that holds the agent message for the email template. '' = description only.
+    sfPathField: '00NUV00001Y2fpe',          // Lead custom field ID for the path (Business owner, Teacher...). '' = description only.
+    sfFacebookField: '00N4x00000QuKYs',      // Lead custom field ID for a Facebook page URL. Websites go to the standard Website field automatically.
+    sfJobCategoryField: '00NUV00001Y2fpa',   // Lead custom field ID for the first job's category (Sales, Billing...). Drives the email tips. '' = description only.
+    sfReasonField: '00NUV00001Y2fph',        // Lead custom field ID for "Why they signed up" (sign-up reason). '' = description only.
+    sfPlatformField: '00NUV00001Y2fpf',      // Lead custom field ID for the platform (Muse, ChatGPT, Claude...). '' = description only.
+    sfReferralField: '00NUV00001Y2fpb',      // Lead custom field ID that stores the person's own Muse invite code. '' = description only.
+    sfPersonalAgentField: '00NUV00001Y2fpm', // Lead "Personal AI Agent" checkbox field ID. Sent as 1 on every form so the Duplicate Lead rule lets repeat sign-ups, stuck and invite-code requests through.
 
     // --- Headline and proof (hero) ---
     kicker: 'Your AI agent',
@@ -845,7 +846,7 @@
     function sendSF(f){
       var name='afsf'+Math.random().toString(36).slice(2,8);var fr=document.createElement('iframe');fr.name=name;fr.style.display='none';fr.title='hidden';
       var fm=document.createElement('form');fm.method='POST';fm.action='https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8';fm.target=name;fm.style.display='none';
-      f.oid=CONFIG.sfOrgId;Object.keys(f).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=f[k];fm.appendChild(i);});
+      f.oid=CONFIG.sfOrgId;if(CONFIG.sfPersonalAgentField)f[CONFIG.sfPersonalAgentField]='1';Object.keys(f).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=f[k];fm.appendChild(i);});
       // Kept outside the widget so re-rendering the screen can't cancel the submission; cleaned up after 60s.
       var box=document.body||root;box.appendChild(fr);box.appendChild(fm);fm.submit();
       setTimeout(function(){try{fm.parentNode.removeChild(fm);fr.parentNode.removeChild(fr);}catch(e){}},60000);
